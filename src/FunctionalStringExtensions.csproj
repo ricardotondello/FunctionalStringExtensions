@@ -5,13 +5,19 @@
         <Nullable>enable</Nullable>
         <LangVersion>latest</LangVersion>
         <Copyright>Ricardo Tondello</Copyright>
-        <Description>These extensions are designed to make common string manipulation tasks more convenient and expressive. Whether you're dealing with default values, asynchronous operations, or executing actions based on string conditions, these extensions aim to simplify your code and enhance its readability.</Description>
+        <Description>Null-safe extension methods for strings in C#. Handle null or empty values with defaults, delegates and async operations, create slugs, parse enums and query strings, and filter characters.</Description>
         <RepositoryUrl>https://github.com/ricardotondello/FunctionalStringExtensions</RepositoryUrl>
         <Title>FunctionalStringExtensions</Title>
         <PackageReadmeFile>NuGet.md</PackageReadmeFile>
         <PackageLicenseExpression>MIT</PackageLicenseExpression>
         <Authors>Ricardo Tondello</Authors>
         <PackageIcon>rt.png</PackageIcon>
+        <PackageProjectUrl>https://github.com/ricardotondello/FunctionalStringExtensions</PackageProjectUrl>
+        <PackageTags>string;extensions;extension-methods;slug;query-string;enum;null-safety;functional</PackageTags>
+
+        <!-- Ship the XML documentation so that IntelliSense shows it -->
+        <GenerateDocumentationFile>true</GenerateDocumentationFile>
+
         <RootNamespace>FunctionalStringExtensions</RootNamespace>
         <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
         <!-- Enable symbols for debugging -->
