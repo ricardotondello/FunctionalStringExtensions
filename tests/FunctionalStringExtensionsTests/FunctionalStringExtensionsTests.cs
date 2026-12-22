@@ -406,6 +406,28 @@ public class FunctionalStringExtensionsTests
         Assert.NotEmpty(result);
         Assert.Equivalent(expected, result);
     }
+
+    [Theory]
+    [InlineData("?variable1=b=c", "b=c")]
+    [InlineData("?variable1=dG9rZW4==", "dG9rZW4==")]
+    [InlineData("?variable1==", "=")]
+    public void ParseQueryString_WhenValueContainsEqualSign_ShouldKeepTheWholeValue(string value, string expected)
+    {
+        var result = value.ParseQueryString();
+
+        Assert.Equal(expected, Assert.Single(result).Value);
+    }
+
+    [Theory]
+    [InlineData(null)]
+    [InlineData("")]
+    [InlineData("no question mark")]
+    public void ParseQueryString_WhenEmptyResultIsModified_ShouldNotAffectOtherCalls(string? value)
+    {
+        value.ParseQueryString()["key"] = "value";
+
+        Assert.Empty(value.ParseQueryString());
+    }
 }
 
 public enum FakeEnum

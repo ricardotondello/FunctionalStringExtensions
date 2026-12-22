@@ -1,17 +1,17 @@
 # 🧶 FunctionalStringExtensions
 
-`FunctionalStringExtensions` is a C# class library that provides a set of extension methods for working with strings. 
-These extensions are designed to make common string manipulation tasks more convenient and expressive. 
-Whether you're dealing with default values, asynchronous operations, or executing actions based on string conditions,
-these extensions aim to simplify your code and enhance its readability.
+`FunctionalStringExtensions` is a C# library with extension methods for strings.
+They make it easier to handle null or empty values, create slugs, parse enums and query strings, and filter characters.
+
+All methods can be called on a null string.
 
 ## Installation 🚀
 
-To easily integrate the FunctionalStringExtensions library into your project, you can use NuGet Package Manager. 
-NuGet is a package manager for .NET that simplifies the process of adding, removing, 
-and updating libraries in your applications.
+```shell
+dotnet add package FunctionalStringExtensions
+```
 
-After that import the `FunctionalStringExtensions` namespace in your code files where you want to use the provided extension methods:
+Then import the namespace:
 
 ```csharp
 using FunctionalStringExtensions;
@@ -21,7 +21,7 @@ using FunctionalStringExtensions;
 
 ### `OrDefault`
 
-This extension method returns the provided default value if the input string is null or empty.
+Returns the provided default value if the input string is null or empty.
 
 **Usage:**
 ```csharp
@@ -39,7 +39,7 @@ string result = await input.OrDefaultAsync(Task.FromResult("default value"));
 
 ### `WhenNullOrEmpty`
 
-This extension method returns the result of the provided delegate function if the input string is null or empty.
+Returns the result of the delegate if the input string is null or empty. The delegate is not called otherwise, which makes it a better fit than `OrDefault` for defaults that are expensive to create.
 
 **Usage:**
 ```csharp
@@ -57,7 +57,7 @@ string result = await input.WhenNullOrEmptyAsync(async () => await GetDefaultVal
 
 ### `OnNullOrEmpty`
 
-This extension method executes the provided action if the input string is null or empty.
+Executes the provided action if the input string is null or empty.
 
 **Usage:**
 ```csharp
@@ -66,82 +66,100 @@ input.OnNullOrEmpty(() => Console.WriteLine("Input is null or empty."));
 
 ### `OnNullOrEmptyAsync`
 
-Similar to the `OnNullOrEmpty` method, this asynchronous extension executes a provided task if the input string is null or empty.
+Similar to the `OnNullOrEmpty` method, this asynchronous extension awaits the provided task if the input string is null or empty.
+
+**Warning:** the parameter is a `Task`, not a delegate. In the example below, `PerformAsyncAction` is called even when the string has a value. Only the awaiting is conditional.
 
 **Usage:**
 ```csharp
-await input.OnNullOrEmptyAsync(async () => await PerformAsyncAction());
+await input.OnNullOrEmptyAsync(PerformAsyncAction());
 ```
 
 ### `ToSlug`
 
-Turns your string in a slug
+Turns the string into a lowercase slug, with words separated by underscores. Only ASCII letters, digits and underscores are kept, so accented letters act as separators.
 
-**Usage**
+A `RegexMatchTimeoutException` is thrown for strings that take longer than 100 milliseconds to process.
+
+**Usage:**
 ```csharp
-var slug = "ICH MUß EINIGE CRÈME BRÛLÉE HABEN".ToSlug();
+var slug = "ICH MUß EINIGE CRÈME BRÛLÉE HABEN".ToSlug(); // "ich_mu_einige_cr_me_br_l_e_haben"
 ```
 
 ### `ToEnum`
 
-Parse your string to a Enum value
+Parses the string to an enum value. The comparison is case-sensitive. When the string does not match, it returns the default value, which you can choose.
 
-**Usage**
+**Usage:**
 ```csharp
-
 public enum FakeEnum
 {
     Value1,
     Value2
 }
+```
 
+```csharp
 var result = "Value1".ToEnum<FakeEnum>(); // FakeEnum.Value1
+var fallback = "Other".ToEnum(FakeEnum.Value2); // FakeEnum.Value2
 ```
 
 ### `OnlyLetters`
 
-Search for letters (A to Z) in the string
+Keeps only the letters. Letters outside A to Z, such as `é`, are also kept.
 
-**Usage**
+**Usage:**
 ```csharp
 var result = "abc123def456ghi".OnlyLetters(); //"abcdefghi"
 ```
 
 ### `OnlyNumbers`
 
-Search for numbers (0 to 9) in the string
+Keeps only the digits.
 
-**Usage**
+**Usage:**
 ```csharp
 var result = "abc123def456ghi".OnlyNumbers(); //"123456"
 ```
 
 ### `OnlyCharactersAndNumbers`
 
-Search for characters and numbers (A to Z or 0 to 9) in the string
+Keeps only the letters and digits. Letters outside A to Z, such as `é`, are also kept.
 
-**Usage**
+**Usage:**
 ```csharp
 var result = "12.8/0';@#!%^&*()a12,9abc".OnlyCharactersAndNumbers(); //"1280a129abc"
 ```
 
 ### `OnlySpecialCharacters`
 
-Search for especial characters (not A to Z and not 0 to 9) in the string
+Keeps only the characters that are neither letters nor digits, including spaces.
 
-**Usage**
+**Usage:**
 ```csharp
 var result = "12.8/0';@#!%^&*()a12,9abc".OnlySpecialCharacters(); //"./';@#!%^&*(),"
 ```
 
 ### `ParseQueryString`
 
-Parses a query string into a dictionary of key-value pairs.
+Parses the part of the string after the first `?` into a dictionary, so you can also pass a full URL. The result is empty when the string has no `?`. A repeated key throws an `ArgumentException`.
 
-**Usage**
+With `autoConvertType`, values are converted to `int`, `bool` or `double` when possible.
+
+**Usage:**
 ```csharp
 var queryString = "?name=JohnDoe&age=30&isMember=true";
 var result = queryString.ParseQueryString(autoConvertType: true);
 // result will be a dictionary with keys "name", "age", "isMember"
 // and corresponding values "JohnDoe", 30, true
 ```
+
+## Compatibility 🧩
+
+The package targets .NET Standard 2.1, so it works with .NET Core 3.0 and later, including all current .NET versions. It has no runtime dependencies.
+
+The extension methods are written with the C# 14 `extension` block syntax. The compiler still emits regular extension methods, so you can call them from projects that use an older C# version. Only building this repository requires the .NET 10 SDK or later.
+
+## Feedback 💬
+
+The source code is on [GitHub](https://github.com/ricardotondello/FunctionalStringExtensions). Found a bug or have an idea? Please [open an issue](https://github.com/ricardotondello/FunctionalStringExtensions/issues).
