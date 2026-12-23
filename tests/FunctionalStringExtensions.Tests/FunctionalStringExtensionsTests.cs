@@ -1,7 +1,7 @@
 using System.Text.RegularExpressions;
 using FunctionalStringExtensions;
 
-namespace FunctionalStringExtensionsTests;
+namespace FunctionalStringExtensions.Tests;
 
 public class FunctionalStringExtensionsTests
 {

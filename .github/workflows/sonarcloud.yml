@@ -18,7 +18,7 @@ jobs:
     steps:
       - uses: ricardotondello/shared-workflows/.github/actions/sonarcloud@main
         with:
-          test-file-path: tests/FunctionalStringExtensionsTests/bin/Debug/net10.0
+          test-file-path: tests/FunctionalStringExtensions.Tests/bin/Debug/net10.0
           sonar-token: ${{ secrets.SONAR_TOKEN }}
           sonar-project-key: ${{ secrets.SONAR_PROJECTKEY }}
           sonar-organization: ${{ secrets.SONAR_ORGNAME }}

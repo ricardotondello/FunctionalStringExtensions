@@ -5,7 +5,7 @@
         <ImplicitUsings>enable</ImplicitUsings>
         <Nullable>enable</Nullable>
         <IsPackable>false</IsPackable>
-        <RootNamespace>FunctionalStringExtensionsTests</RootNamespace>
+        <RootNamespace>FunctionalStringExtensions.Tests</RootNamespace>
         <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
     </PropertyGroup>
 
@@ -27,7 +27,7 @@
     </ItemGroup>
 
     <ItemGroup>
-      <ProjectReference Include="..\..\src\FunctionalStringExtensions.csproj" />
+      <ProjectReference Include="..\..\src\FunctionalStringExtensions\FunctionalStringExtensions.csproj" />
     </ItemGroup>
 
 </Project>
