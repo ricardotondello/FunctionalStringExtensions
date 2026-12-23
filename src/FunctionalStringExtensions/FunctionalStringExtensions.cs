@@ -185,12 +185,12 @@ public static class FunctionalStringExtensions
                         return autoConvertType ? ConvertToType(decodedValue) : decodedValue;
                     });
 
-            string MaybeGetValue(string[] partValue)
+            static string MaybeGetValue(string[] partValue)
             {
                 return partValue.Length < 2 ? string.Empty : partValue[1];
             }
 
-            object ConvertToType(string valueToConvert)
+            static object ConvertToType(string valueToConvert)
             {
                 if (int.TryParse(valueToConvert, NumberStyles.Integer, CultureInfo.InvariantCulture, out var intValue))
                 {
