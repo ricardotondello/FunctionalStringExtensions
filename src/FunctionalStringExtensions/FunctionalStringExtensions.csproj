@@ -3,7 +3,7 @@
     <PropertyGroup>
         <TargetFramework>netstandard2.1</TargetFramework>
         <Nullable>enable</Nullable>
-        <LangVersion>latest</LangVersion>
+        <LangVersion>14.0</LangVersion>
         <Copyright>Ricardo Tondello</Copyright>
         <Description>Null-safe extension methods for strings in C#. Handle null or empty values with defaults, delegates and async operations, create slugs, parse enums and query strings, and filter characters.</Description>
         <RepositoryUrl>https://github.com/ricardotondello/FunctionalStringExtensions</RepositoryUrl>
@@ -32,8 +32,8 @@
         <IncludeSource>true</IncludeSource>
     </PropertyGroup>
     <ItemGroup>
-        <None Include="..\docs\NuGet.md" Pack="true" PackagePath="\"/>
-        <None Include="..\LICENSE" Pack="true" PackagePath="LICENSE"/>
+        <None Include="..\..\docs\NuGet.md" Pack="true" PackagePath="\"/>
+        <None Include="..\..\LICENSE" Pack="true" PackagePath="LICENSE"/>
         <None Include="rt.png" Pack="true" PackagePath=""/>
     </ItemGroup>
 
